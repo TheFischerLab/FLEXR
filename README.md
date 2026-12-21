@@ -158,9 +158,9 @@ Reference: TBD
 1. The most useful way to access `FLEXR-check` is through the Coot 1 GUI (see below Fig A and B).
 `FLEXR-check` can also be run through the command line as a standalone script.
 ```
-python FLEXR/src/tools/flex-check.py somepdb.pdb
+python FLEXR/src/tools/flex_check.py somepdb.pdb
 ```
-where outputs are generated in `./validation/multiconformer_refinement_check_output.csv`.
+where outputs are generated in `multiconf_refinement_check_output.csv`
 The `CSV` file contains a list of residues flagged by each test (Fig C).
 
 ![flex-check](img/flex-check.png)

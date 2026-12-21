@@ -601,16 +601,15 @@ def add_multiconfvalidation_gui():
         run_validation(imol,mol)
 
         #update CSV view
-        last = vbox.get_last_child()
-        vbox.remove(last)
         treeview = Gtk.TreeView()
         treeview.set_grid_lines(Gtk.TreeViewGridLines.BOTH)
         treeview.set_vexpand(True)
         scrolled = Gtk.ScrolledWindow()
+
         scrolled.set_child(treeview)
         scrolled.set_vexpand(True)
         load_csv_into_treeview(treeview, './validation/multiconf_refinement_check_output.csv')
-        vbox.append(scrolled)
+        paned.set_end_child(scrolled)
         # coloring
 
         color1 = get_color_by_alts()
@@ -885,6 +884,13 @@ def add_multiconfvalidation_gui():
     window.set_title("FLEX-check: multi-conformer model validation")
     window.set_default_size(300,625)
     vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    # draggable bar between controls (top) and results table (bottom)
+    paned = Gtk.Paned(orientation=Gtk.Orientation.VERTICAL)
+    paned.set_start_child(vbox)
+    paned.set_resize_start_child(False)  # bar defaults to just below the buttons; extra space goes to table
+    paned.set_shrink_start_child(False)
+    paned.set_resize_end_child(True)
+    paned.set_shrink_end_child(False)
     h_sep = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
 
     frame = Gtk.Frame()
@@ -980,7 +986,7 @@ def add_multiconfvalidation_gui():
                 this_vbox.remove(child)
                 child = next_child
 
-    window.set_child(vbox)
+    window.set_child(paned)
 
     ## Place exit/run buttons
     apply_button = Gtk.Button(label="  Run  ")
@@ -1061,7 +1067,7 @@ def add_multiconfvalidation_gui():
             f.write('model,chain,res_num,res_type,alt_loc,occupancy,1. Occ<0.1,2. MismatchedOcc,3. SumOcc!=1,4. Lonely Labels,5. Wrong Highest Alt ID,6. Wrong # of Alt IDs')
         f.close()
 
-    vbox.append(scrolled)
+    paned.set_end_child(scrolled)
     apply_button.connect("clicked", apply_cb,vbox)
     match_occs_button.connect("clicked", match_occupancies)
     switch_alts_button.connect("clicked", add_switch_alts_button)
